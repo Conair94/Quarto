@@ -1,47 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://conair94.github.io/Quarto/about.html</loc>
-    <lastmod>2026-04-02T01:28:19.780Z</lastmod>
-  </url>
-  <url>
-    <loc>https://conair94.github.io/Quarto/posts/synaptic-static/index.html</loc>
-    <lastmod>2026-04-02T01:28:19.791Z</lastmod>
-  </url>
-  <url>
-    <loc>https://conair94.github.io/Quarto/posts/random-thoughts/index.html</loc>
-    <lastmod>2026-04-02T01:28:19.791Z</lastmod>
-  </url>
-  <url>
-    <loc>https://conair94.github.io/Quarto/posts/post-with-code/index.html</loc>
-    <lastmod>2026-04-02T01:28:19.791Z</lastmod>
-  </url>
-  <url>
-    <loc>https://conair94.github.io/Quarto/posts/welcome/index.html</loc>
-    <lastmod>2026-04-02T01:28:19.791Z</lastmod>
-  </url>
-  <url>
-    <loc>https://conair94.github.io/Quarto/posts/academic-work/index.html</loc>
-    <lastmod>2026-04-02T01:28:19.790Z</lastmod>
-  </url>
-  <url>
-    <loc>https://conair94.github.io/Quarto/index.html</loc>
-    <lastmod>2026-04-02T02:50:36.340Z</lastmod>
-  </url>
-  <url>
-    <loc>https://conair94.github.io/Quarto/posts/laundry-quarter-estimation/index.html</loc>
-    <lastmod>2026-04-02T02:49:59.004Z</lastmod>
+    <loc>https://conair94.github.io/Quarto/posts/slushee-optimal-temperature/index.html</loc>
+    <lastmod>2026-04-18T02:10:44.000Z</lastmod>
   </url>
   <url>
     <loc>https://conair94.github.io/Quarto/posts/moonrise-phases/index.html</loc>
-    <lastmod>2026-05-06T01:04:42.147Z</lastmod>
+    <lastmod>2026-05-06T02:11:25.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://conair94.github.io/Quarto/posts/academic-work/index.html</loc>
+    <lastmod>2026-12-06T20:07:23.682Z</lastmod>
+  </url>
+  <url>
+    <loc>https://conair94.github.io/Quarto/index.html</loc>
+    <lastmod>2026-04-02T02:50:36.000Z</lastmod>
   </url>
   <url>
     <loc>https://conair94.github.io/Quarto/posts/DnD-heat-metal-steam-engine/index.html</loc>
-    <lastmod>2026-04-18T22:59:36.518Z</lastmod>
+    <lastmod>2026-04-18T22:59:36.000Z</lastmod>
   </url>
   <url>
-    <loc>https://conair94.github.io/Quarto/posts/slushee-optimal-temperature/index.html</loc>
-    <lastmod>2026-04-18T02:10:44.715Z</lastmod>
+    <loc>https://conair94.github.io/Quarto/posts/laundry-quarter-estimation/index.html</loc>
+    <lastmod>2026-12-06T20:08:24.273Z</lastmod>
+  </url>
+  <url>
+    <loc>https://conair94.github.io/Quarto/posts/parking-ticket-estimation/index.html</loc>
+    <lastmod>2026-04-08T15:13:16.000Z</lastmod>
   </url>
 </urlset>

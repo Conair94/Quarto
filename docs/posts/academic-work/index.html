@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Connor Lockhart">
-<meta name="dcterms.date" content="2026-04-01">
+<meta name="dcterms.date" content="2026-04-08">
 
-<title>My First Academic Post – Quarto Blog</title>
+<title>Discrete and Stochastic Structures in Hyperbolic Geometry – Synaptic Static</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -73,6 +73,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -85,7 +114,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Quarto Blog</span>
+    <span class="navbar-title">Synaptic Static</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -98,17 +127,8 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="https://conair94.github.io"> 
 <span class="menu-text">Main Website</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../about.html"> 
-<span class="menu-text">About</span></a>
-  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/conair94"> <i class="bi bi-github" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://bsky.app/"> <i class="bi bi-bluesky" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -123,9 +143,11 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">My First Academic Post</h1>
+      <h1 class="title">Discrete and Stochastic Structures in Hyperbolic Geometry</h1>
                                 <div class="quarto-categories">
                 <div class="quarto-category">Academic Work</div>
+                <div class="quarto-category">Mathematics</div>
+                <div class="quarto-category">Hyperbolic Geometry</div>
               </div>
                   </div>
   </div>
@@ -143,10 +165,16 @@ ul.task-list li input[type="checkbox"] {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">April 1, 2026</p>
+        <p class="date">April 8, 2026</p>
       </div>
     </div>
     
+      <div>
+      <div class="quarto-title-meta-heading">Modified</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date-modified">December 6, 2026</p>
+      </div>
+    </div>
       
     </div>
     
@@ -162,9 +190,38 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<p>This is a placeholder for my academic work. I’ll be sharing research findings and insights here.</p>
+<p>My research focuses on the intersection of model theory, topology, and stochastic geometry, specifically through the lens of structures embedded in hyperbolic space. Here I describe my proof about the <strong>Farey graph</strong> and a result from stochastic geometry that interests me, the <strong>ideal Poisson–Voronoi tessellation</strong> in hyperbolic space.</p>
+<section id="pseudofiniteness-of-the-farey-graph" class="level2">
+<h2 class="anchored" data-anchor-id="pseudofiniteness-of-the-farey-graph">Pseudofiniteness of the Farey Graph</h2>
+<p>The Farey graph <span class="math inline">\(\mathcal{F}\)</span> is a classic object in number theory and hyperbolic geometry. Its vertex set consists of the rational numbers <span class="math inline">\(\mathbb{Q} \cup \{\infty\}\)</span>, and two vertices <span class="math inline">\(p/q\)</span> and <span class="math inline">\(r/s\)</span> are adjacent if <span class="math inline">\(|ps - qr| = 1\)</span>. Geometrically, this graph forms an infinite triangulation of the hyperbolic plane <span class="math inline">\(\mathbb{H}_2\)</span>.</p>
+<p>I proved that the Farey graph is <strong>pseudofinite</strong>. Pick any finite list of first-order sentences that hold in the Farey graph. There is a finite graph in which they all hold.</p>
+<p>For the proof, I construct finite triangulations on orientable surfaces of growing genus. They reproduce enough of the Farey graph’s local structure to satisfy any given finite fragment of its first-order theory. <a href="https://arxiv.org/abs/2603.23900">Pseudofiniteness of the Farey Graph</a>.</p>
+</section>
+<section id="spatial-stochastic-processes-and-random-tessellations" class="level2">
+<h2 class="anchored" data-anchor-id="spatial-stochastic-processes-and-random-tessellations">Spatial Stochastic Processes and Random Tessellations</h2>
+<p>Beyond discrete, deterministic graphs, I also study stochastic structures in hyperbolic space. A particularly fascinating object is the <strong>Ideal Poisson-Voronoi Tessellation (IPVT)</strong>, denoted <span class="math inline">\(\mathcal{V}_d\)</span>.</p>
+<section id="the-emergence-of-the-ideal-limit" class="level3">
+<h3 class="anchored" data-anchor-id="the-emergence-of-the-ideal-limit">The Emergence of the Ideal Limit</h3>
+<p>In Euclidean space, as the intensity <span class="math inline">\(\lambda\)</span> of a Poisson point process goes to zero, the resulting Voronoi tessellation degenerates—the cells simply grow to cover the entire space. However, in hyperbolic space <span class="math inline">\(\mathbb{H}_d\)</span>, the exponential volume growth allows for a non-trivial limit to emerge as <span class="math inline">\(\lambda \to 0\)</span>.</p>
+<p>Matteo D’Achille, Nicolas Curien, Nathanaël Enriquez, Russell Lyons and Meltem Ünel constructed this limit in <a href="https://arxiv.org/abs/2303.16831">Ideal Poisson–Voronoi tessellations on hyperbolic spaces</a>. They showed that it is an isometry-invariant decomposition of <span class="math inline">\(\mathbb{H}_d\)</span> into countably many unbounded polytopes. Each cell in this tessellation has a unique “end” on the ideal boundary <span class="math inline">\(\partial \mathbb{H}_d\)</span>.</p>
+</section>
+<section id="geometric-properties" class="level3">
+<h3 class="anchored" data-anchor-id="geometric-properties">Geometric Properties</h3>
+<p>Some striking properties of these random tessellations include the following.</p>
+<ul>
+<li><p><strong>Unique Ends</strong>: Each tile is unbounded but converges to a single point on the ideal boundary.</p></li>
+<li><p><strong>Tree-like Structure</strong>: In the 2D case (<span class="math inline">\(d=2\)</span>), the union of the boundaries of the tiles, <span class="math inline">\(\partial \mathcal{V}_2\)</span>, is a random embedding of a 3-regular tree with geodesic edges.</p></li>
+<li><p><strong>Invariance</strong>: The law of <span class="math inline">\(\mathcal{V}_d\)</span> is invariant under every isometry of <span class="math inline">\(\mathbb{H}_d\)</span>, making it a “natural” stochastic tiling of hyperbolic space.</p></li>
+</ul>
+</section>
+</section>
+<section id="connecting-the-discrete-and-the-stochastic" class="level2">
+<h2 class="anchored" data-anchor-id="connecting-the-discrete-and-the-stochastic">Connecting the Discrete and the Stochastic</h2>
+<p>Both the Farey graph and the Ideal Poisson-Voronoi Tessellation provide ways to partition hyperbolic space into meaningful units. The Farey graph gives us a deterministic, highly symmetric triangulation, while the IPVT gives us a stochastic, isometry-invariant tiling. My work aims to bridge these perspectives, using tools from model theory to understand the limits of discrete structures and stochastic geometry to describe the “typical” behavior of hyperbolic partitions.</p>
+<p>You can find my other papers and their current status on my <a href="https://conair94.github.io/publications/">publications page</a>.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

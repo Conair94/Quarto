@@ -8,23 +8,31 @@ format:
     code-fold: true
 ---
 
-Have you ever wondered if the quarter you just dropped into the laundry machine is one you've held before? A friend recently asked me this very question. A solution can be derived from the same idea as the **Generalized Birthday Problem**, the odds might be higher than you'd expect.
+Have you ever wondered if the quarter you just dropped into the laundry machine is one you've held before? A friend recently asked me this very question. That got me thinking about two questions. Have I held *this particular quarter* before? And have I *ever* held the same quarter twice? The second is a version of the birthday problem.
 
 ## The Math
 
-To estimate this, we consider:
+Suppose each draw is independent and every quarter in the local pool is equally likely. We need two numbers.
+
 - **$n$**: The total number of quarters you've handled over a period of time.
 - **$N$**: The total pool of quarters in circulation in your local area.
 
-The true probability $P$ that at least two quarters in your sample of $n$ are the same is given by:
+For the quarter in your hand now, each of the previous $n-1$ draws had a $1/N$ chance of matching it. The probability that you have held this quarter before is
+
+$$P(\text{latest quarter repeats}) = 1 - (1 - 1/N)^{n-1}.$$
+
+For a repeat *anywhere* among the $n$ draws, any pair can match. When $n \le N$, the birthday formula gives
 
 $$P(n, N) = 1 - \prod_{i=0}^{n-1} \left(1 - \frac{i}{N}\right)$$
 
-### Deriving the True Probability
+If $n > N$, a repeat somewhere in the sample is certain.
+
+### Deriving the birthday probability
 
 To find the probability of at least one collision, it is easier to calculate the probability of **no** collisions and subtract it from 1. 
 
-If we have a pool of $N$ quarters and we pick $n$ of them:
+If we have a pool of $N$ quarters and we pick $n$ of them with replacement:
+
 1. The first quarter can be anything ($N/N$ chance of being "new").
 2. The second quarter must be different from the first ($(N-1)/N$ chance).
 3. The $i$-th quarter must be different from all previous $i-1$ quarters ($(N-(i-1))/N$ chance).
@@ -64,7 +72,7 @@ Adjust the sliders below to see how your habits and your city's size affect the 
 //| panel: sidebar
 viewof quartersPerWeek = Inputs.range([1, 100], {value: 20, step: 1, label: "Quarters spent/week"})
 viewof years = Inputs.range([0.1, 50], {value: 3, step: 0.1, label: "Years in area"})
-viewof metroPopulation = Inputs.number({value: 1000000, label: "Metro Population"})
+viewof metroPopulation = Inputs.number([1, 349000000], {value: 1000000, step: 1, label: "Metro Population"})
 viewof lossRate = Inputs.range([0, 0.99], {value: 0.5, step: 0.01, label: "Loss Rate (Dormant/Lost)"})
 ```
 
@@ -75,19 +83,20 @@ totalUSQuarters = 65000000000
 totalUSPopulation = 349000000
 
 // Calculations
-n = quartersPerWeek * 52 * years
-N = totalUSQuarters * (metroPopulation / totalUSPopulation) * (1 - lossRate)
+n = Math.round(quartersPerWeek * 52 * years)
+N = Math.max(1, Math.round(totalUSQuarters * (metroPopulation / totalUSPopulation) * (1 - lossRate)))
 
 // True Probability using log-sum for stability
 function calculateTrueProb(n, N) {
   if (n > N) return 1;
   let logProbNot = 0;
   for (let i = 0; i < n; i++) {
-    logProbNot += Math.log(1 - i / N);
+    logProbNot += Math.log1p(-i / N);
   }
-  return 1 - Math.exp(logProbNot);
+  return -Math.expm1(logProbNot);
 }
 
+probLatest = n <= 1 ? 0 : -Math.expm1((n - 1) * Math.log1p(-1 / N))
 probTrue = calculateTrueProb(n, N)
 probApprox = 1 - Math.exp(-(n * (n - 1)) / (2 * N))
 
@@ -98,11 +107,11 @@ Based on a US total of **65 billion quarters** and a population of **349 million
 
 Over **${years}** years spending **${quartersPerWeek}** quarters a week, you've handled approximately **${d3.format(",")(Math.round(n))}** quarters.
 
-The probability of having used the same quarter twice is:
+**Chance you have held the latest quarter before** · ${d3.format(".4%")(probLatest)}
 
-## ${d3.format(".4%")(probTrue)}
+**Chance of any repeat across all draws** · ${d3.format(".4%")(probTrue)}
 
-*(Approximation: ${d3.format(".4%")(probApprox)})*
+*Birthday approximation for any repeat · ${d3.format(".4%")(probApprox)}*
 `
 ```
 
