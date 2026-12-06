@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -14,10 +14,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -72,14 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-4897d45d2f75ed4f519693be625836c5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,7 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -143,19 +147,18 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Synaptic Static</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -173,6 +176,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -214,22 +218,34 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
 
 
-<p>Have you ever wondered if the quarter you just dropped into the laundry machine is one you’ve held before? A friend recently asked me this very question. A solution can be derived from the same idea as the <strong>Generalized Birthday Problem</strong>, the odds might be higher than you’d expect.</p>
+<p>Have you ever wondered if the quarter you just dropped into the laundry machine is one you’ve held before? A friend recently asked me this very question. That got me thinking about two questions. Have I held <em>this particular quarter</em> before? And have I <em>ever</em> held the same quarter twice? The second is a version of the birthday problem.</p>
 <section id="the-math" class="level2">
 <h2 class="anchored" data-anchor-id="the-math">The Math</h2>
-<p>To estimate this, we consider: - <strong><span class="math inline">\(n\)</span></strong>: The total number of quarters you’ve handled over a period of time. - <strong><span class="math inline">\(N\)</span></strong>: The total pool of quarters in circulation in your local area.</p>
-<p>The true probability <span class="math inline">\(P\)</span> that at least two quarters in your sample of <span class="math inline">\(n\)</span> are the same is given by:</p>
+<p>Suppose each draw is independent and every quarter in the local pool is equally likely. We need two numbers.</p>
+<ul>
+<li><strong><span class="math inline">\(n\)</span></strong>: The total number of quarters you’ve handled over a period of time.</li>
+<li><strong><span class="math inline">\(N\)</span></strong>: The total pool of quarters in circulation in your local area.</li>
+</ul>
+<p>For the quarter in your hand now, each of the previous <span class="math inline">\(n-1\)</span> draws had a <span class="math inline">\(1/N\)</span> chance of matching it. The probability that you have held this quarter before is</p>
+<p><span class="math display">\[P(\text{latest quarter repeats}) = 1 - (1 - 1/N)^{n-1}.\]</span></p>
+<p>For a repeat <em>anywhere</em> among the <span class="math inline">\(n\)</span> draws, any pair can match. When <span class="math inline">\(n \le N\)</span>, the birthday formula gives</p>
 <p><span class="math display">\[P(n, N) = 1 - \prod_{i=0}^{n-1} \left(1 - \frac{i}{N}\right)\]</span></p>
-<section id="deriving-the-true-probability" class="level3">
-<h3 class="anchored" data-anchor-id="deriving-the-true-probability">Deriving the True Probability</h3>
+<p>If <span class="math inline">\(n &gt; N\)</span>, a repeat somewhere in the sample is certain.</p>
+<section id="deriving-the-birthday-probability" class="level3">
+<h3 class="anchored" data-anchor-id="deriving-the-birthday-probability">Deriving the birthday probability</h3>
 <p>To find the probability of at least one collision, it is easier to calculate the probability of <strong>no</strong> collisions and subtract it from 1.</p>
-<p>If we have a pool of <span class="math inline">\(N\)</span> quarters and we pick <span class="math inline">\(n\)</span> of them: 1. The first quarter can be anything (<span class="math inline">\(N/N\)</span> chance of being “new”). 2. The second quarter must be different from the first (<span class="math inline">\((N-1)/N\)</span> chance). 3. The <span class="math inline">\(i\)</span>-th quarter must be different from all previous <span class="math inline">\(i-1\)</span> quarters (<span class="math inline">\((N-(i-1))/N\)</span> chance).</p>
+<p>If we have a pool of <span class="math inline">\(N\)</span> quarters and we pick <span class="math inline">\(n\)</span> of them with replacement:</p>
+<ol type="1">
+<li>The first quarter can be anything (<span class="math inline">\(N/N\)</span> chance of being “new”).</li>
+<li>The second quarter must be different from the first (<span class="math inline">\((N-1)/N\)</span> chance).</li>
+<li>The <span class="math inline">\(i\)</span>-th quarter must be different from all previous <span class="math inline">\(i-1\)</span> quarters (<span class="math inline">\((N-(i-1))/N\)</span> chance).</li>
+</ol>
 <p>The probability that all <span class="math inline">\(n\)</span> quarters are unique is the product of these individual probabilities: <span class="math display">\[P(\text{unique}) = \frac{N}{N} \times \frac{N-1}{N} \times \frac{N-2}{N} \times \dots \times \frac{N-(n-1)}{N}\]</span> <span class="math display">\[P(\text{unique}) = \prod_{i=0}^{n-1} \left(\frac{N-i}{N}\right) = \prod_{i=0}^{n-1} \left(1 - \frac{i}{N}\right)\]</span></p>
 <p>Thus, the probability of at least one duplicate is <span class="math inline">\(1 - P(\text{unique})\)</span>.</p>
 </section>
@@ -254,10 +270,10 @@ window.Quarto = {
 <div class="cell panel-sidebar card bg-light p-2 g-col-24 g-col-lg-7">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" data-startfrom="65" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 64;"><span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>viewof quartersPerWeek <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Quarters spent/week"</span>})</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>viewof years <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.1</span><span class="op">,</span> <span class="dv">50</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Years in area"</span>})</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>viewof metroPopulation <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">number</span>({<span class="dt">value</span><span class="op">:</span> <span class="dv">1000000</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Metro Population"</span>})</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>viewof lossRate <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="fl">0.99</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Loss Rate (Dormant/Lost)"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" data-startfrom="73" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 72;"><span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>viewof quartersPerWeek <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Quarters spent/week"</span>})</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>viewof years <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.1</span><span class="op">,</span> <span class="dv">50</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Years in area"</span>})</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>viewof metroPopulation <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">number</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">349000000</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">1000000</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Metro Population"</span>})</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>viewof lossRate <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="fl">0.99</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Loss Rate (Dormant/Lost)"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -293,39 +309,40 @@ window.Quarto = {
 <div class="cell panel-fill">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" data-startfrom="74" data-source-offset="-22"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 73;"><span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>totalUSQuarters <span class="op">=</span> <span class="dv">65000000000</span></span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>totalUSPopulation <span class="op">=</span> <span class="dv">349000000</span></span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="co">// Calculations</span></span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> quartersPerWeek <span class="op">*</span> <span class="dv">52</span> <span class="op">*</span> years</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> totalUSQuarters <span class="op">*</span> (metroPopulation <span class="op">/</span> totalUSPopulation) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> lossRate)</span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="co">// True Probability using log-sum for stability</span></span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">calculateTrueProb</span>(n<span class="op">,</span> N) {</span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="op">&gt;</span> N) <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> logProbNot <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++</span>) {</span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>    logProbNot <span class="op">+=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">1</span> <span class="op">-</span> i <span class="op">/</span> N)<span class="op">;</span></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">1</span> <span class="op">-</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(logProbNot)<span class="op">;</span></span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>probTrue <span class="op">=</span> <span class="fu">calculateTrueProb</span>(n<span class="op">,</span> N)</span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>probApprox <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="op">-</span>(n <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> N))</span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`</span></span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="vs">### Results</span></span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="vs">Based on a US total of **65 billion quarters** and a population of **349 million**, your local pool **N** is estimated at **</span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">","</span>)(<span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(N))<span class="sc">}</span><span class="vs">** active quarters.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" data-startfrom="82" data-source-offset="-22"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 81;"><span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>totalUSQuarters <span class="op">=</span> <span class="dv">65000000000</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>totalUSPopulation <span class="op">=</span> <span class="dv">349000000</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="co">// Calculations</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(quartersPerWeek <span class="op">*</span> <span class="dv">52</span> <span class="op">*</span> years)</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">1</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(totalUSQuarters <span class="op">*</span> (metroPopulation <span class="op">/</span> totalUSPopulation) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> lossRate)))</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="co">// True Probability using log-sum for stability</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">calculateTrueProb</span>(n<span class="op">,</span> N) {</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="op">&gt;</span> N) <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> logProbNot <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>    logProbNot <span class="op">+=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log1p</span>(<span class="op">-</span>i <span class="op">/</span> N)<span class="op">;</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">-</span><span class="bu">Math</span><span class="op">.</span><span class="fu">expm1</span>(logProbNot)<span class="op">;</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="vs">Over **</span><span class="sc">${</span>years<span class="sc">}</span><span class="vs">** years spending **</span><span class="sc">${</span>quartersPerWeek<span class="sc">}</span><span class="vs">** quarters a week, you've handled approximately **</span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">","</span>)(<span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(n))<span class="sc">}</span><span class="vs">** quarters.</span></span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="vs">The probability of having used the same quarter twice is:</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>probLatest <span class="op">=</span> n <span class="op">&lt;=</span> <span class="dv">1</span> <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> <span class="op">-</span><span class="bu">Math</span><span class="op">.</span><span class="fu">expm1</span>((n <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log1p</span>(<span class="op">-</span><span class="dv">1</span> <span class="op">/</span> N))</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>probTrue <span class="op">=</span> <span class="fu">calculateTrueProb</span>(n<span class="op">,</span> N)</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>probApprox <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="op">-</span>(n <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> N))</span>
 <span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="vs">## </span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".4%"</span>)(probTrue)<span class="sc">}</span></span>
-<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="vs">*(Approximation: </span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".4%"</span>)(probApprox)<span class="sc">}</span><span class="vs">)*</span></span>
-<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="vs">### Results</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="vs">Based on a US total of **65 billion quarters** and a population of **349 million**, your local pool **N** is estimated at **</span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">","</span>)(<span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(N))<span class="sc">}</span><span class="vs">** active quarters.</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="vs">Over **</span><span class="sc">${</span>years<span class="sc">}</span><span class="vs">** years spending **</span><span class="sc">${</span>quartersPerWeek<span class="sc">}</span><span class="vs">** quarters a week, you've handled approximately **</span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">","</span>)(<span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(n))<span class="sc">}</span><span class="vs">** quarters.</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="vs">**Chance you have held the latest quarter before** · </span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".4%"</span>)(probLatest)<span class="sc">}</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a><span class="vs">**Chance of any repeat across all draws** · </span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".4%"</span>)(probTrue)<span class="sc">}</span></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a><span class="vs">*Birthday approximation for any repeat · </span><span class="sc">${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".4%"</span>)(probApprox)<span class="sc">}</span><span class="vs">*</span></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -378,7 +395,14 @@ window.Quarto = {
 </div>
 <div class="cell-output cell-output-display">
 <div>
-<div id="ojs-cell-2-8" data-nodetype="expression">
+<div id="ojs-cell-2-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-9" data-nodetype="expression">
 
 </div>
 </div>
@@ -397,7 +421,7 @@ window.Quarto = {
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBxdWFydGVyc1BlcldlZWsgPSBJbnB1dHMucmFuZ2UoWzEsIDEwMF0sIHt2YWx1ZTogMjAsIHN0ZXA6IDEsIGxhYmVsOiBcIlF1YXJ0ZXJzIHNwZW50L3dlZWtcIn0pXG52aWV3b2YgeWVhcnMgPSBJbnB1dHMucmFuZ2UoWzAuMSwgNTBdLCB7dmFsdWU6IDMsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiWWVhcnMgaW4gYXJlYVwifSlcbnZpZXdvZiBtZXRyb1BvcHVsYXRpb24gPSBJbnB1dHMubnVtYmVyKHt2YWx1ZTogMTAwMDAwMCwgbGFiZWw6IFwiTWV0cm8gUG9wdWxhdGlvblwifSlcbnZpZXdvZiBsb3NzUmF0ZSA9IElucHV0cy5yYW5nZShbMCwgMC45OV0sIHt2YWx1ZTogMC41LCBzdGVwOiAwLjAxLCBsYWJlbDogXCJMb3NzIFJhdGUgKERvcm1hbnQvTG9zdClcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBDb25zdGFudHMgZm9yIDIwMjZcbnRvdGFsVVNRdWFydGVycyA9IDY1MDAwMDAwMDAwXG50b3RhbFVTUG9wdWxhdGlvbiA9IDM0OTAwMDAwMFxuXG4vLyBDYWxjdWxhdGlvbnNcbm4gPSBxdWFydGVyc1BlcldlZWsgKiA1MiAqIHllYXJzXG5OID0gdG90YWxVU1F1YXJ0ZXJzICogKG1ldHJvUG9wdWxhdGlvbiAvIHRvdGFsVVNQb3B1bGF0aW9uKSAqICgxIC0gbG9zc1JhdGUpXG5cbi8vIFRydWUgUHJvYmFiaWxpdHkgdXNpbmcgbG9nLXN1bSBmb3Igc3RhYmlsaXR5XG5mdW5jdGlvbiBjYWxjdWxhdGVUcnVlUHJvYihuLCBOKSB7XG4gIGlmIChuID4gTikgcmV0dXJuIDE7XG4gIGxldCBsb2dQcm9iTm90ID0gMDtcbiAgZm9yIChsZXQgaSA9IDA7IGkgPCBuOyBpKyspIHtcbiAgICBsb2dQcm9iTm90ICs9IE1hdGgubG9nKDEgLSBpIC8gTik7XG4gIH1cbiAgcmV0dXJuIDEgLSBNYXRoLmV4cChsb2dQcm9iTm90KTtcbn1cblxucHJvYlRydWUgPSBjYWxjdWxhdGVUcnVlUHJvYihuLCBOKVxucHJvYkFwcHJveCA9IDEgLSBNYXRoLmV4cCgtKG4gKiAobiAtIDEpKSAvICgyICogTikpXG5cbm1kYFxuIyMjIFJlc3VsdHNcblxuQmFzZWQgb24gYSBVUyB0b3RhbCBvZiAqKjY1IGJpbGxpb24gcXVhcnRlcnMqKiBhbmQgYSBwb3B1bGF0aW9uIG9mICoqMzQ5IG1pbGxpb24qKiwgeW91ciBsb2NhbCBwb29sICoqTioqIGlzIGVzdGltYXRlZCBhdCAqKiR7ZDMuZm9ybWF0KFwiLFwiKShNYXRoLnJvdW5kKE4pKX0qKiBhY3RpdmUgcXVhcnRlcnMuXG5cbk92ZXIgKioke3llYXJzfSoqIHllYXJzIHNwZW5kaW5nICoqJHtxdWFydGVyc1BlcldlZWt9KiogcXVhcnRlcnMgYSB3ZWVrLCB5b3UndmUgaGFuZGxlZCBhcHByb3hpbWF0ZWx5ICoqJHtkMy5mb3JtYXQoXCIsXCIpKE1hdGgucm91bmQobikpfSoqIHF1YXJ0ZXJzLlxuXG5UaGUgcHJvYmFiaWxpdHkgb2YgaGF2aW5nIHVzZWQgdGhlIHNhbWUgcXVhcnRlciB0d2ljZSBpczpcblxuIyMgJHtkMy5mb3JtYXQoXCIuNCVcIikocHJvYlRydWUpfVxuXG4qKEFwcHJveGltYXRpb246ICR7ZDMuZm9ybWF0KFwiLjQlXCIpKHByb2JBcHByb3gpfSkqXG5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3F1YXJ0ZXJzUGVyV2VlaycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd5ZWFycycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtZXRyb1BvcHVsYXRpb24nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbG9zc1JhdGUnKSJ9XX0=
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBxdWFydGVyc1BlcldlZWsgPSBJbnB1dHMucmFuZ2UoWzEsIDEwMF0sIHt2YWx1ZTogMjAsIHN0ZXA6IDEsIGxhYmVsOiBcIlF1YXJ0ZXJzIHNwZW50L3dlZWtcIn0pXG52aWV3b2YgeWVhcnMgPSBJbnB1dHMucmFuZ2UoWzAuMSwgNTBdLCB7dmFsdWU6IDMsIHN0ZXA6IDAuMSwgbGFiZWw6IFwiWWVhcnMgaW4gYXJlYVwifSlcbnZpZXdvZiBtZXRyb1BvcHVsYXRpb24gPSBJbnB1dHMubnVtYmVyKFsxLCAzNDkwMDAwMDBdLCB7dmFsdWU6IDEwMDAwMDAsIHN0ZXA6IDEsIGxhYmVsOiBcIk1ldHJvIFBvcHVsYXRpb25cIn0pXG52aWV3b2YgbG9zc1JhdGUgPSBJbnB1dHMucmFuZ2UoWzAsIDAuOTldLCB7dmFsdWU6IDAuNSwgc3RlcDogMC4wMSwgbGFiZWw6IFwiTG9zcyBSYXRlIChEb3JtYW50L0xvc3QpXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gQ29uc3RhbnRzIGZvciAyMDI2XG50b3RhbFVTUXVhcnRlcnMgPSA2NTAwMDAwMDAwMFxudG90YWxVU1BvcHVsYXRpb24gPSAzNDkwMDAwMDBcblxuLy8gQ2FsY3VsYXRpb25zXG5uID0gTWF0aC5yb3VuZChxdWFydGVyc1BlcldlZWsgKiA1MiAqIHllYXJzKVxuTiA9IE1hdGgubWF4KDEsIE1hdGgucm91bmQodG90YWxVU1F1YXJ0ZXJzICogKG1ldHJvUG9wdWxhdGlvbiAvIHRvdGFsVVNQb3B1bGF0aW9uKSAqICgxIC0gbG9zc1JhdGUpKSlcblxuLy8gVHJ1ZSBQcm9iYWJpbGl0eSB1c2luZyBsb2ctc3VtIGZvciBzdGFiaWxpdHlcbmZ1bmN0aW9uIGNhbGN1bGF0ZVRydWVQcm9iKG4sIE4pIHtcbiAgaWYgKG4gPiBOKSByZXR1cm4gMTtcbiAgbGV0IGxvZ1Byb2JOb3QgPSAwO1xuICBmb3IgKGxldCBpID0gMDsgaSA8IG47IGkrKykge1xuICAgIGxvZ1Byb2JOb3QgKz0gTWF0aC5sb2cxcCgtaSAvIE4pO1xuICB9XG4gIHJldHVybiAtTWF0aC5leHBtMShsb2dQcm9iTm90KTtcbn1cblxucHJvYkxhdGVzdCA9IG4gPD0gMSA/IDAgOiAtTWF0aC5leHBtMSgobiAtIDEpICogTWF0aC5sb2cxcCgtMSAvIE4pKVxucHJvYlRydWUgPSBjYWxjdWxhdGVUcnVlUHJvYihuLCBOKVxucHJvYkFwcHJveCA9IDEgLSBNYXRoLmV4cCgtKG4gKiAobiAtIDEpKSAvICgyICogTikpXG5cbm1kYFxuIyMjIFJlc3VsdHNcblxuQmFzZWQgb24gYSBVUyB0b3RhbCBvZiAqKjY1IGJpbGxpb24gcXVhcnRlcnMqKiBhbmQgYSBwb3B1bGF0aW9uIG9mICoqMzQ5IG1pbGxpb24qKiwgeW91ciBsb2NhbCBwb29sICoqTioqIGlzIGVzdGltYXRlZCBhdCAqKiR7ZDMuZm9ybWF0KFwiLFwiKShNYXRoLnJvdW5kKE4pKX0qKiBhY3RpdmUgcXVhcnRlcnMuXG5cbk92ZXIgKioke3llYXJzfSoqIHllYXJzIHNwZW5kaW5nICoqJHtxdWFydGVyc1BlcldlZWt9KiogcXVhcnRlcnMgYSB3ZWVrLCB5b3UndmUgaGFuZGxlZCBhcHByb3hpbWF0ZWx5ICoqJHtkMy5mb3JtYXQoXCIsXCIpKE1hdGgucm91bmQobikpfSoqIHF1YXJ0ZXJzLlxuXG4qKkNoYW5jZSB5b3UgaGF2ZSBoZWxkIHRoZSBsYXRlc3QgcXVhcnRlciBiZWZvcmUqKiDCtyAke2QzLmZvcm1hdChcIi40JVwiKShwcm9iTGF0ZXN0KX1cblxuKipDaGFuY2Ugb2YgYW55IHJlcGVhdCBhY3Jvc3MgYWxsIGRyYXdzKiogwrcgJHtkMy5mb3JtYXQoXCIuNCVcIikocHJvYlRydWUpfVxuXG4qQmlydGhkYXkgYXBwcm94aW1hdGlvbiBmb3IgYW55IHJlcGVhdCDCtyAke2QzLmZvcm1hdChcIi40JVwiKShwcm9iQXBwcm94KX0qXG5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3F1YXJ0ZXJzUGVyV2VlaycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd5ZWFycycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtZXRyb1BvcHVsYXRpb24nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbG9zc1JhdGUnKSJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -485,7 +509,8 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -494,8 +519,69 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -509,6 +595,7 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -671,44 +758,54 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -806,6 +903,9 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

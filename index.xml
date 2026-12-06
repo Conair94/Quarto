@@ -11,7 +11,7 @@
 <description>Welcome to my blog! I am Connor Martinez Lockhart, and this is where I share my academic work, and other thoughts.
 Visit my main website at [conair94.github.io](https://conair94.github.io).
 </description>
-<generator>quarto-1.9.37</generator>
+<generator>quarto-1.11.9</generator>
 <lastBuildDate>Tue, 05 May 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>The Mathematics of a Striking Moonrise</title>
@@ -16763,6 +16763,56 @@ font-style: inherit;">`</span></span></code></pre></div></div>
   <pubDate>Fri, 17 Apr 2026 00:00:00 GMT</pubDate>
 </item>
 <item>
+  <title>Discrete and Stochastic Structures in Hyperbolic Geometry</title>
+  <dc:creator>Connor Lockhart</dc:creator>
+  <link>https://conair94.github.io/Quarto/posts/academic-work/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>My research focuses on the intersection of model theory, topology, and stochastic geometry, specifically through the lens of structures embedded in hyperbolic space. Here I describe my proof about the <strong>Farey graph</strong> and a result from stochastic geometry that interests me, the <strong>ideal Poisson–Voronoi tessellation</strong> in hyperbolic space.</p>
+<section id="pseudofiniteness-of-the-farey-graph" class="level2">
+<h2 class="anchored" data-anchor-id="pseudofiniteness-of-the-farey-graph">Pseudofiniteness of the Farey Graph</h2>
+<p>The Farey graph <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BF%7D"> is a classic object in number theory and hyperbolic geometry. Its vertex set consists of the rational numbers <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BQ%7D%20%5Ccup%20%5C%7B%5Cinfty%5C%7D">, and two vertices <img src="https://latex.codecogs.com/png.latex?p/q"> and <img src="https://latex.codecogs.com/png.latex?r/s"> are adjacent if <img src="https://latex.codecogs.com/png.latex?%7Cps%20-%20qr%7C%20=%201">. Geometrically, this graph forms an infinite triangulation of the hyperbolic plane <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BH%7D_2">.</p>
+<p>I proved that the Farey graph is <strong>pseudofinite</strong>. Pick any finite list of first-order sentences that hold in the Farey graph. There is a finite graph in which they all hold.</p>
+<p>For the proof, I construct finite triangulations on orientable surfaces of growing genus. They reproduce enough of the Farey graph’s local structure to satisfy any given finite fragment of its first-order theory. <a href="https://arxiv.org/abs/2603.23900">Pseudofiniteness of the Farey Graph</a>.</p>
+</section>
+<section id="spatial-stochastic-processes-and-random-tessellations" class="level2">
+<h2 class="anchored" data-anchor-id="spatial-stochastic-processes-and-random-tessellations">Spatial Stochastic Processes and Random Tessellations</h2>
+<p>Beyond discrete, deterministic graphs, I also study stochastic structures in hyperbolic space. A particularly fascinating object is the <strong>Ideal Poisson-Voronoi Tessellation (IPVT)</strong>, denoted <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BV%7D_d">.</p>
+<section id="the-emergence-of-the-ideal-limit" class="level3">
+<h3 class="anchored" data-anchor-id="the-emergence-of-the-ideal-limit">The Emergence of the Ideal Limit</h3>
+<p>In Euclidean space, as the intensity <img src="https://latex.codecogs.com/png.latex?%5Clambda"> of a Poisson point process goes to zero, the resulting Voronoi tessellation degenerates—the cells simply grow to cover the entire space. However, in hyperbolic space <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BH%7D_d">, the exponential volume growth allows for a non-trivial limit to emerge as <img src="https://latex.codecogs.com/png.latex?%5Clambda%20%5Cto%200">.</p>
+<p>Matteo D’Achille, Nicolas Curien, Nathanaël Enriquez, Russell Lyons and Meltem Ünel constructed this limit in <a href="https://arxiv.org/abs/2303.16831">Ideal Poisson–Voronoi tessellations on hyperbolic spaces</a>. They showed that it is an isometry-invariant decomposition of <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BH%7D_d"> into countably many unbounded polytopes. Each cell in this tessellation has a unique “end” on the ideal boundary <img src="https://latex.codecogs.com/png.latex?%5Cpartial%20%5Cmathbb%7BH%7D_d">.</p>
+</section>
+<section id="geometric-properties" class="level3">
+<h3 class="anchored" data-anchor-id="geometric-properties">Geometric Properties</h3>
+<p>Some striking properties of these random tessellations include the following.</p>
+<ul>
+<li><p><strong>Unique Ends</strong>: Each tile is unbounded but converges to a single point on the ideal boundary.</p></li>
+<li><p><strong>Tree-like Structure</strong>: In the 2D case (<img src="https://latex.codecogs.com/png.latex?d=2">), the union of the boundaries of the tiles, <img src="https://latex.codecogs.com/png.latex?%5Cpartial%20%5Cmathcal%7BV%7D_2">, is a random embedding of a 3-regular tree with geodesic edges.</p></li>
+<li><p><strong>Invariance</strong>: The law of <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BV%7D_d"> is invariant under every isometry of <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BH%7D_d">, making it a “natural” stochastic tiling of hyperbolic space.</p></li>
+</ul>
+</section>
+</section>
+<section id="connecting-the-discrete-and-the-stochastic" class="level2">
+<h2 class="anchored" data-anchor-id="connecting-the-discrete-and-the-stochastic">Connecting the Discrete and the Stochastic</h2>
+<p>Both the Farey graph and the Ideal Poisson-Voronoi Tessellation provide ways to partition hyperbolic space into meaningful units. The Farey graph gives us a deterministic, highly symmetric triangulation, while the IPVT gives us a stochastic, isometry-invariant tiling. My work aims to bridge these perspectives, using tools from model theory to understand the limits of discrete structures and stochastic geometry to describe the “typical” behavior of hyperbolic partitions.</p>
+<p>You can find my other papers and their current status on my <a href="https://conair94.github.io/publications/">publications page</a>.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Academic Work</category>
+  <category>Mathematics</category>
+  <category>Hyperbolic Geometry</category>
+  <guid>https://conair94.github.io/Quarto/posts/academic-work/</guid>
+  <pubDate>Wed, 08 Apr 2026 00:00:00 GMT</pubDate>
+</item>
+<item>
   <title>The Parking Ticket Expected Value: A Poisson Process Estimation</title>
   <dc:creator>Connor Lockhart</dc:creator>
   <link>https://conair94.github.io/Quarto/posts/parking-ticket-estimation/</link>
@@ -17194,55 +17244,6 @@ font-style: inherit;">`</span></span></code></pre></div></div>
   <pubDate>Wed, 08 Apr 2026 00:00:00 GMT</pubDate>
 </item>
 <item>
-  <title>Discrete and Stochastic Structures in Hyperbolic Geometry</title>
-  <dc:creator>Connor Lockhart</dc:creator>
-  <link>https://conair94.github.io/Quarto/posts/academic-work/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<p>My research focuses on the intersection of model theory, topology, and stochastic geometry, specifically through the lens of structures embedded in hyperbolic space. Two primary areas of my work involve the <strong>pseudofiniteness of the Farey graph</strong> and the properties of <strong>Ideal Poisson-Voronoi Tessellations (IPVT)</strong>.</p>
-<section id="pseudofiniteness-of-the-farey-graph" class="level2">
-<h2 class="anchored" data-anchor-id="pseudofiniteness-of-the-farey-graph">Pseudofiniteness of the Farey Graph</h2>
-<p>The Farey graph <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BF%7D"> is a classic object in number theory and hyperbolic geometry. Its vertex set consists of the rational numbers <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BQ%7D%20%5Ccup%20%5C%7B%5Cinfty%5C%7D">, and two vertices <img src="https://latex.codecogs.com/png.latex?p/q"> and <img src="https://latex.codecogs.com/png.latex?r/s"> are adjacent if <img src="https://latex.codecogs.com/png.latex?%7Cps%20-%20qr%7C%20=%201">. Geometrically, this graph forms an infinite triangulation of the hyperbolic plane <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BH%7D_2">.</p>
-<p>In recent work, I explored the <strong>pseudofiniteness</strong> of this structure. A structure is pseudofinite if every first order sentence satisfied by the structure can be satisfied by a finite structures. While the Farey graph is infinite and possesses a rigid combinatorial structure, I demonstrated that its theory is indeed pseudofinite.</p>
-<p>The key to this proof lies in constructing a sequence of finite triangulations on surfaces of increasingly high genus. While no finite <em>planar</em> graph can satisfy the axioms of the Farey graph for sufficiently large substructures, triangulations densely embedded on orientable surfaces can “mimic” the local properties of the Farey graph, satisfying any finite subset of its first-order axiomatization.</p>
-</section>
-<section id="spatial-stochastic-processes-and-random-tessellations" class="level2">
-<h2 class="anchored" data-anchor-id="spatial-stochastic-processes-and-random-tessellations">Spatial Stochastic Processes and Random Tessellations</h2>
-<p>Beyond discrete, deterministic graphs, I also study stochastic structures in hyperbolic space. A particularly fascinating object is the <strong>Ideal Poisson-Voronoi Tessellation (IPVT)</strong>, denoted <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BV%7D_d">.</p>
-<section id="the-emergence-of-the-ideal-limit" class="level3">
-<h3 class="anchored" data-anchor-id="the-emergence-of-the-ideal-limit">The Emergence of the Ideal Limit</h3>
-<p>In Euclidean space, as the intensity <img src="https://latex.codecogs.com/png.latex?%5Clambda"> of a Poisson point process goes to zero, the resulting Voronoi tessellation degenerates—the cells simply grow to cover the entire space. However, in hyperbolic space <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BH%7D_d">, the exponential volume growth allows for a non-trivial limit to emerge as <img src="https://latex.codecogs.com/png.latex?%5Clambda%20%5Cto%200">.</p>
-<p>This limit, the IPVT, is an isometry-invariant decomposition of <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BH%7D_d"> into countably many unbounded polytopes. Each cell in this tessellation has a unique “end” on the ideal boundary <img src="https://latex.codecogs.com/png.latex?%5Cpartial%20%5Cmathbb%7BH%7D_d">.</p>
-</section>
-<section id="geometric-properties" class="level3">
-<h3 class="anchored" data-anchor-id="geometric-properties">Geometric Properties</h3>
-<p>Some striking properties of these random tessellations include: - <strong>Unique Ends</strong>: Each tile is unbounded but converges to a single point on the ideal boundary.</p>
-<ul>
-<li><p><strong>Tree-like Structure</strong>: In the 2D case (<img src="https://latex.codecogs.com/png.latex?d=2">), the union of the boundaries of the tiles, <img src="https://latex.codecogs.com/png.latex?%5Cpartial%20%5Cmathcal%7BV%7D_2">, is a random embedding of a 3-regular tree with geodesic edges.</p></li>
-<li><p><strong>Invariance</strong>: The law of <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BV%7D_d"> is invariant under every isometry of <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BH%7D_d">, making it a “natural” stochastic tiling of hyperbolic space.</p></li>
-</ul>
-</section>
-</section>
-<section id="connecting-the-discrete-and-the-stochastic" class="level2">
-<h2 class="anchored" data-anchor-id="connecting-the-discrete-and-the-stochastic">Connecting the Discrete and the Stochastic</h2>
-<p>Both the Farey graph and the Ideal Poisson-Voronoi Tessellation provide ways to partition hyperbolic space into meaningful units. The Farey graph gives us a deterministic, highly symmetric triangulation, while the IPVT gives us a stochastic, isometry-invariant tiling. My work aims to bridge these perspectives, using tools from model theory to understand the limits of discrete structures and stochastic geometry to describe the “typical” behavior of hyperbolic partitions.</p>
-<p>For those interested in the technical details, the full proofs regarding the Farey graph’s pseudofiniteness and the coordinate descriptions of the IPVT (utilizing Poisson processes on the boundary <img src="https://latex.codecogs.com/png.latex?%5Cpartial%20%5Cmathbb%7BH%7D_d">) can be found at <a href="https://arxiv.org/abs/2603.23900">arXiv:2603.23900</a>.</p>
-
-
-</section>
-
- ]]></description>
-  <category>Academic Work</category>
-  <category>Mathematics</category>
-  <category>Hyperbolic Geometry</category>
-  <guid>https://conair94.github.io/Quarto/posts/academic-work/</guid>
-  <pubDate>Wed, 08 Apr 2026 00:00:00 GMT</pubDate>
-</item>
-<item>
   <title>The Laundry Quarter Recurrence: A Birthday Problem Estimation</title>
   <dc:creator>Connor Lockhart</dc:creator>
   <link>https://conair94.github.io/Quarto/posts/laundry-quarter-estimation/</link>
@@ -17252,16 +17253,28 @@ font-style: inherit;">`</span></span></code></pre></div></div>
 
 
 
-<p>Have you ever wondered if the quarter you just dropped into the laundry machine is one you’ve held before? A friend recently asked me this very question. A solution can be derived from the same idea as the <strong>Generalized Birthday Problem</strong>, the odds might be higher than you’d expect.</p>
+<p>Have you ever wondered if the quarter you just dropped into the laundry machine is one you’ve held before? A friend recently asked me this very question. That got me thinking about two questions. Have I held <em>this particular quarter</em> before? And have I <em>ever</em> held the same quarter twice? The second is a version of the birthday problem.</p>
 <section id="the-math" class="level2">
 <h2 class="anchored" data-anchor-id="the-math">The Math</h2>
-<p>To estimate this, we consider: - <strong><img src="https://latex.codecogs.com/png.latex?n"></strong>: The total number of quarters you’ve handled over a period of time. - <strong><img src="https://latex.codecogs.com/png.latex?N"></strong>: The total pool of quarters in circulation in your local area.</p>
-<p>The true probability <img src="https://latex.codecogs.com/png.latex?P"> that at least two quarters in your sample of <img src="https://latex.codecogs.com/png.latex?n"> are the same is given by:</p>
+<p>Suppose each draw is independent and every quarter in the local pool is equally likely. We need two numbers.</p>
+<ul>
+<li><strong><img src="https://latex.codecogs.com/png.latex?n"></strong>: The total number of quarters you’ve handled over a period of time.</li>
+<li><strong><img src="https://latex.codecogs.com/png.latex?N"></strong>: The total pool of quarters in circulation in your local area.</li>
+</ul>
+<p>For the quarter in your hand now, each of the previous <img src="https://latex.codecogs.com/png.latex?n-1"> draws had a <img src="https://latex.codecogs.com/png.latex?1/N"> chance of matching it. The probability that you have held this quarter before is</p>
+<p><img src="https://latex.codecogs.com/png.latex?P(%5Ctext%7Blatest%20quarter%20repeats%7D)%20=%201%20-%20(1%20-%201/N)%5E%7Bn-1%7D."></p>
+<p>For a repeat <em>anywhere</em> among the <img src="https://latex.codecogs.com/png.latex?n"> draws, any pair can match. When <img src="https://latex.codecogs.com/png.latex?n%20%5Cle%20N">, the birthday formula gives</p>
 <p><img src="https://latex.codecogs.com/png.latex?P(n,%20N)%20=%201%20-%20%5Cprod_%7Bi=0%7D%5E%7Bn-1%7D%20%5Cleft(1%20-%20%5Cfrac%7Bi%7D%7BN%7D%5Cright)"></p>
-<section id="deriving-the-true-probability" class="level3">
-<h3 class="anchored" data-anchor-id="deriving-the-true-probability">Deriving the True Probability</h3>
+<p>If <img src="https://latex.codecogs.com/png.latex?n%20%3E%20N">, a repeat somewhere in the sample is certain.</p>
+<section id="deriving-the-birthday-probability" class="level3">
+<h3 class="anchored" data-anchor-id="deriving-the-birthday-probability">Deriving the birthday probability</h3>
 <p>To find the probability of at least one collision, it is easier to calculate the probability of <strong>no</strong> collisions and subtract it from 1.</p>
-<p>If we have a pool of <img src="https://latex.codecogs.com/png.latex?N"> quarters and we pick <img src="https://latex.codecogs.com/png.latex?n"> of them: 1. The first quarter can be anything (<img src="https://latex.codecogs.com/png.latex?N/N"> chance of being “new”). 2. The second quarter must be different from the first (<img src="https://latex.codecogs.com/png.latex?(N-1)/N"> chance). 3. The <img src="https://latex.codecogs.com/png.latex?i">-th quarter must be different from all previous <img src="https://latex.codecogs.com/png.latex?i-1"> quarters (<img src="https://latex.codecogs.com/png.latex?(N-(i-1))/N"> chance).</p>
+<p>If we have a pool of <img src="https://latex.codecogs.com/png.latex?N"> quarters and we pick <img src="https://latex.codecogs.com/png.latex?n"> of them with replacement:</p>
+<ol type="1">
+<li>The first quarter can be anything (<img src="https://latex.codecogs.com/png.latex?N/N"> chance of being “new”).</li>
+<li>The second quarter must be different from the first (<img src="https://latex.codecogs.com/png.latex?(N-1)/N"> chance).</li>
+<li>The <img src="https://latex.codecogs.com/png.latex?i">-th quarter must be different from all previous <img src="https://latex.codecogs.com/png.latex?i-1"> quarters (<img src="https://latex.codecogs.com/png.latex?(N-(i-1))/N"> chance).</li>
+</ol>
 <p>The probability that all <img src="https://latex.codecogs.com/png.latex?n"> quarters are unique is the product of these individual probabilities: <img src="https://latex.codecogs.com/png.latex?P(%5Ctext%7Bunique%7D)%20=%20%5Cfrac%7BN%7D%7BN%7D%20%5Ctimes%20%5Cfrac%7BN-1%7D%7BN%7D%20%5Ctimes%20%5Cfrac%7BN-2%7D%7BN%7D%20%5Ctimes%20%5Cdots%20%5Ctimes%20%5Cfrac%7BN-(n-1)%7D%7BN%7D"> <img src="https://latex.codecogs.com/png.latex?P(%5Ctext%7Bunique%7D)%20=%20%5Cprod_%7Bi=0%7D%5E%7Bn-1%7D%20%5Cleft(%5Cfrac%7BN-i%7D%7BN%7D%5Cright)%20=%20%5Cprod_%7Bi=0%7D%5E%7Bn-1%7D%20%5Cleft(1%20-%20%5Cfrac%7Bi%7D%7BN%7D%5Cright)"></p>
 <p>Thus, the probability of at least one duplicate is <img src="https://latex.codecogs.com/png.latex?1%20-%20P(%5Ctext%7Bunique%7D)">.</p>
 </section>
@@ -17286,7 +17299,7 @@ font-style: inherit;">`</span></span></code></pre></div></div>
 <div class="cell panel-sidebar card bg-light p-2 g-col-24 g-col-lg-7">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" data-startfrom="65" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 64;"><span id="cb1-65">viewof quartersPerWeek <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" data-startfrom="73" data-source-offset="-0" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 72;"><span id="cb1-73">viewof quartersPerWeek <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -17323,7 +17336,7 @@ background-color: null;
 font-style: inherit;">:</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Quarters spent/week"</span>})</span>
-<span id="cb1-66">viewof years <span class="op" style="color: #5E5E5E;
+<span id="cb1-74">viewof years <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -17360,13 +17373,21 @@ background-color: null;
 font-style: inherit;">:</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Years in area"</span>})</span>
-<span id="cb1-67">viewof metroPopulation <span class="op" style="color: #5E5E5E;
+<span id="cb1-75">viewof metroPopulation <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">number</span>({<span class="dt" style="color: #AD0000;
+font-style: inherit;">number</span>([<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">349000000</span>]<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -17376,12 +17397,20 @@ font-style: inherit;">1000000</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
 background-color: null;
+font-style: inherit;">step</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
+background-color: null;
 font-style: inherit;">label</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">:</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Metro Population"</span>})</span>
-<span id="cb1-68">viewof lossRate <span class="op" style="color: #5E5E5E;
+<span id="cb1-76">viewof lossRate <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -17453,32 +17482,54 @@ font-style: inherit;">"Loss Rate (Dormant/Lost)"</span>})</span></code></pre></d
 <div class="cell panel-fill">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" data-startfrom="74" data-source-offset="-22" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 73;"><span id="cb2-74">totalUSQuarters <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" data-startfrom="82" data-source-offset="-22" style="background: #f1f3f5;"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 81;"><span id="cb2-82">totalUSQuarters <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">65000000000</span></span>
-<span id="cb2-75">totalUSPopulation <span class="op" style="color: #5E5E5E;
+<span id="cb2-83">totalUSPopulation <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">349000000</span></span>
-<span id="cb2-76"></span>
-<span id="cb2-77"><span class="co" style="color: #5E5E5E;
+<span id="cb2-84"></span>
+<span id="cb2-85"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">// Calculations</span></span>
-<span id="cb2-78">n <span class="op" style="color: #5E5E5E;
+<span id="cb2-86">n <span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">=</span> quartersPerWeek <span class="op" style="color: #5E5E5E;
+font-style: inherit;">=</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(quartersPerWeek <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">52</span> <span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">*</span> years</span>
-<span id="cb2-79">N <span class="op" style="color: #5E5E5E;
+font-style: inherit;">*</span> years)</span>
+<span id="cb2-87">N <span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">=</span> totalUSQuarters <span class="op" style="color: #5E5E5E;
+font-style: inherit;">=</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">max</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(totalUSQuarters <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*</span> (metroPopulation <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -17488,12 +17539,12 @@ font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">-</span> lossRate)</span>
-<span id="cb2-80"></span>
-<span id="cb2-81"><span class="co" style="color: #5E5E5E;
+font-style: inherit;">-</span> lossRate)))</span>
+<span id="cb2-88"></span>
+<span id="cb2-89"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">// True Probability using log-sum for stability</span></span>
-<span id="cb2-82"><span class="kw" style="color: #003B4F;
+<span id="cb2-90"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
@@ -17501,7 +17552,7 @@ background-color: null;
 font-style: inherit;">calculateTrueProb</span>(n<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> N) {</span>
-<span id="cb2-83">  <span class="cf" style="color: #003B4F;
+<span id="cb2-91">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">if</span> (n <span class="op" style="color: #5E5E5E;
@@ -17514,7 +17565,7 @@ background-color: null;
 font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-84">  <span class="kw" style="color: #003B4F;
+<span id="cb2-92">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">let</span> logProbNot <span class="op" style="color: #5E5E5E;
@@ -17524,7 +17575,7 @@ background-color: null;
 font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-85">  <span class="cf" style="color: #003B4F;
+<span id="cb2-93">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> (<span class="kw" style="color: #003B4F;
@@ -17543,7 +17594,7 @@ background-color: null;
 font-style: inherit;">;</span> i<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">++</span>) {</span>
-<span id="cb2-86">    logProbNot <span class="op" style="color: #5E5E5E;
+<span id="cb2-94">    logProbNot <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+=</span> <span class="bu" style="color: null;
 background-color: null;
@@ -17551,42 +17602,77 @@ font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">log</span>(<span class="dv" style="color: #AD0000;
+font-style: inherit;">log1p</span>(<span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> i <span class="op" style="color: #5E5E5E;
+font-style: inherit;">-</span>i <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">/</span> N)<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-87">  }</span>
-<span id="cb2-88">  <span class="cf" style="color: #003B4F;
+<span id="cb2-95">  }</span>
+<span id="cb2-96">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
-font-style: inherit;">return</span> <span class="dv" style="color: #AD0000;
+font-style: inherit;">return</span> <span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="bu" style="color: null;
+font-style: inherit;">-</span><span class="bu" style="color: null;
 background-color: null;
 font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">exp</span>(logProbNot)<span class="op" style="color: #5E5E5E;
+font-style: inherit;">expm1</span>(logProbNot)<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb2-89">}</span>
-<span id="cb2-90"></span>
-<span id="cb2-91">probTrue <span class="op" style="color: #5E5E5E;
+<span id="cb2-97">}</span>
+<span id="cb2-98"></span>
+<span id="cb2-99">probLatest <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">?</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">expm1</span>((n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">Math</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log1p</span>(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> N))</span>
+<span id="cb2-100">probTrue <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">calculateTrueProb</span>(n<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> N)</span>
-<span id="cb2-92">probApprox <span class="op" style="color: #5E5E5E;
+<span id="cb2-101">probApprox <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
@@ -17613,17 +17699,17 @@ background-color: null;
 font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*</span> N))</span>
-<span id="cb2-93"></span>
-<span id="cb2-94"><span class="fu" style="color: #4758AB;
+<span id="cb2-102"></span>
+<span id="cb2-103"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">md</span><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">`</span></span>
-<span id="cb2-95"><span class="vs" style="color: #20794D;
+<span id="cb2-104"><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">### Results</span></span>
-<span id="cb2-96"></span>
-<span id="cb2-97"><span class="vs" style="color: #20794D;
+<span id="cb2-105"></span>
+<span id="cb2-106"><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">Based on a US total of **65 billion quarters** and a population of **349 million**, your local pool **N** is estimated at **</span><span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -17644,8 +17730,8 @@ background-color: null;
 font-style: inherit;">}</span><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">** active quarters.</span></span>
-<span id="cb2-98"></span>
-<span id="cb2-99"><span class="vs" style="color: #20794D;
+<span id="cb2-107"></span>
+<span id="cb2-108"><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">Over **</span><span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -17678,14 +17764,24 @@ background-color: null;
 font-style: inherit;">}</span><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">** quarters.</span></span>
-<span id="cb2-100"></span>
-<span id="cb2-101"><span class="vs" style="color: #20794D;
+<span id="cb2-109"></span>
+<span id="cb2-110"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">The probability of having used the same quarter twice is:</span></span>
-<span id="cb2-102"></span>
-<span id="cb2-103"><span class="vs" style="color: #20794D;
+font-style: inherit;">**Chance you have held the latest quarter before** · </span><span class="sc" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">## </span><span class="sc" style="color: #5E5E5E;
+font-style: inherit;">${</span>d3<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">format</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">".4%"</span>)(probLatest)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span></span>
+<span id="cb2-111"></span>
+<span id="cb2-112"><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">**Chance of any repeat across all draws** · </span><span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">${</span>d3<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -17696,10 +17792,10 @@ background-color: null;
 font-style: inherit;">".4%"</span>)(probTrue)<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">}</span></span>
-<span id="cb2-104"></span>
-<span id="cb2-105"><span class="vs" style="color: #20794D;
+<span id="cb2-113"></span>
+<span id="cb2-114"><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">*(Approximation: </span><span class="sc" style="color: #5E5E5E;
+font-style: inherit;">*Birthday approximation for any repeat · </span><span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">${</span>d3<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -17711,8 +17807,8 @@ font-style: inherit;">".4%"</span>)(probApprox)<span class="sc" style="color: #5
 background-color: null;
 font-style: inherit;">}</span><span class="vs" style="color: #20794D;
 background-color: null;
-font-style: inherit;">)*</span></span>
-<span id="cb2-106"><span class="vs" style="color: #20794D;
+font-style: inherit;">*</span></span>
+<span id="cb2-115"><span class="vs" style="color: #20794D;
 background-color: null;
 font-style: inherit;">`</span></span></code></pre></div></div>
 </details>
@@ -17767,7 +17863,14 @@ font-style: inherit;">`</span></span></code></pre></div></div>
 </div>
 <div class="cell-output cell-output-display">
 <div>
-<div id="ojs-cell-2-8" data-nodetype="expression">
+<div id="ojs-cell-2-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-9" data-nodetype="expression">
 
 </div>
 </div>
